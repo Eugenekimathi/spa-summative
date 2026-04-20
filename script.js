@@ -51,10 +51,8 @@ function hideError() {
   errorDiv.classList.remove("visible");
 }
 
-
-// -------------------------------------------------------
 //  5. API FETCH
-// -------------------------------------------------------
+
 async function fetchWord(word) {
   const response = await fetch(
     `https://api.dictionaryapi.dev/api/v2/entries/en/${word}`
@@ -68,11 +66,7 @@ async function fetchWord(word) {
   return await response.json();
 }
 
-
-// -------------------------------------------------------
 //  6. RENDERERS — each builds one piece of the UI
-// -------------------------------------------------------
-
 // Shows the word title and phonetic spelling
 function renderWordHeader(entry) {
   wordTitle.textContent   = entry.word;
