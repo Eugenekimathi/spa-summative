@@ -66,7 +66,7 @@ async function fetchWord(word) {
   return await response.json();
 }
 
-//  6. RENDERERS — each builds one piece of the UI
+//  6. Renders
 // Shows the word title and phonetic spelling
 function renderWordHeader(entry) {
   wordTitle.textContent   = entry.word;
@@ -96,9 +96,6 @@ function renderAudio(entry) {
   audioDiv.classList.remove("hidden");
 }
 
-// Builds the full definitions section — all meanings, all definitions
-// FIX: your original only showed data[0].meanings[0].definitions[0]
-//      This now shows every meaning and its definitions
 function renderDefinitions(entry) {
   definitionDiv.innerHTML = ""; // clear previous
 
@@ -205,11 +202,11 @@ function renderSavedWords() {
     removeBtn.setAttribute("aria-label", `Remove ${word}`);
 
     removeBtn.addEventListener("click", function(e) {
-      e.stopPropagation(); // prevent chip click from firing
+      e.stopPropagation(); 
       savedWords = savedWords.filter(function(w) { return w !== word; });
       saveToStorage();
       renderSavedWords();
-      updateSaveButton(); // refresh save btn if this word is showing
+      updateSaveButton();
     });
 
     chip.appendChild(removeBtn);
@@ -225,11 +222,6 @@ function renderSavedWords() {
 
   savedSection.classList.remove("hidden");
 }
-
-
-// -------------------------------------------------------
-//  7. HANDLERS
-// -------------------------------------------------------
 
 // Main search — called by form submit
 async function handleSearch() {
@@ -258,7 +250,7 @@ async function handleSearch() {
     renderSynonyms(entry);
     updateSaveButton();
 
-    input.value = ""; // clear input after successful search
+    input.value = ""; 
 
   } catch (error) {
     // Hide results on error
@@ -302,10 +294,7 @@ function handleClearSaved() {
   updateSaveButton();
 }
 
-
-// -------------------------------------------------------
-//  8. EVENT LISTENERS — all here, no onclick="" in HTML
-// -------------------------------------------------------
+//  7. EventListeners
 
 form.addEventListener("submit", function(e) {
   e.preventDefault(); // stop page refresh
@@ -316,10 +305,8 @@ saveBtn.addEventListener("click", handleSave);
 
 clearBtn.addEventListener("click", handleClearSaved);
 
+//  8. Init
 
-// -------------------------------------------------------
-//  9. INIT — runs once on page load
-// -------------------------------------------------------
 function init() {
   loadFromStorage();
   renderSavedWords();
