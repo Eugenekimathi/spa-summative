@@ -24,38 +24,32 @@
       <button type="submit" id="search-btn" aria-label="Search">Search</button>
     </form>
 
-    <!-- Error message (hidden by default via CSS) -->
-    <div id="error-message" class="error-message" role="alert" aria-live="polite"></div>
-
-    <!-- Results section -->
-    <section id="results" class="results-section">
+        <div id="error-message" class="error-message" role="alert" aria-live="polite"></div>
+    
+        <section id="results" class="results-section">
       <h2>Results</h2>
 
-      <!-- Word + phonetic -->
-      <div id="word-header" class="word-header hidden">
+     <div id="word-header" class="word-header hidden">
         <span id="word-title" class="word-title"></span>
         <span id="word-phonetic" class="word-phonetic"></span>
       </div>
 
-      <!-- Audio -->
-      <div id="audio" class="audio hidden"></div>
+     <div id="audio" class="audio hidden"></div>
 
-      <!-- Definition -->
-      <div id="definition" class="definition hidden"></div>
+     <div id="definition" class="definition hidden"></div>
 
-      <!-- Synonyms -->
-      <div id="synonyms-section" class="synonyms-section hidden">
+    <div id="synonyms-section" class="synonyms-section hidden">
         <h3>Synonyms</h3>
         <div id="synonyms-list" class="synonyms-list"></div>
       </div>
 
-      <!-- Save button -->
+      
       <button id="save-btn" class="save-btn hidden" aria-label="Save this word">
         ☆ Save Word
       </button>
     </section>
 
-    <!-- Saved words section -->
+   
     <section id="saved-section" class="saved-section hidden" aria-label="Saved words">
       <div class="saved-header">
         <h2>Saved Words</h2>
@@ -66,7 +60,7 @@
 
   </div>
 
-  <!-- FIX: script tag was missing — this is why JS was not running -->
+ 
   <script src="script.js"></script>
 </body>
 </html>
