@@ -63,11 +63,6 @@ body {
   pointer-events: none;
 }
 
-/* ── FIX: error hidden by default in CSS ─────────
-   Your original JS used style.display = "block/none"
-   directly. Using a CSS class is cleaner and keeps
-   JS focused only on logic, not styling.
-   ──────────────────────────────────────────────── */
 .error-message {
   color: #c0392b;
   background: #fdf0ee;
@@ -84,15 +79,11 @@ body {
   display: block;
 }
 
-/* ── Utility: hides any element ─────────────────
-   JS adds/removes "hidden" class instead of
-   touching style.display directly
-   ──────────────────────────────────────────────── */
 .hidden {
   display: none;
 }
 
-/* ── Results section ─────────────────────────── */
+/* Results section */
 .results-section {
   margin-top: 2rem;
 }
