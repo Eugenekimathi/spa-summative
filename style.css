@@ -93,7 +93,6 @@ body {
   margin-bottom: 1rem;
 }
 
-/* Word title + phonetic row */
 .word-header {
   display: flex;
   align-items: baseline;
@@ -123,7 +122,6 @@ body {
   line-height: 1.6;
 }
 
-/* Each definition list item */
 .definition-item {
   padding: 6px 0 6px 12px;
   border-left: 3px solid #ddd;
@@ -166,7 +164,6 @@ body {
   margin-top: 4px;
 }
 
-/* ── Synonyms ─────────────────────────────────── */
 .synonyms-section {
   margin-bottom: 1rem;
 }
@@ -203,7 +200,7 @@ body {
   transform: translateY(-1px);
 }
 
-/* ── Save button ──────────────────────────────── */
+/* Save button */
 .save-btn {
   background: transparent;
   border: 1.5px solid #ccc;
@@ -228,7 +225,6 @@ body {
   color: #0077cc;
 }
 
-/* ── Saved words section ──────────────────────── */
 .saved-section {
   margin-top: 2rem;
   padding: 1.2rem;
@@ -307,7 +303,6 @@ body {
   color: #fff;
 }
 
-/* ── Responsive ───────────────────────────────── */
 @media (max-width: 500px) {
   .container    { margin: 1rem; padding: 1.2rem; }
   .search-bar   { flex-direction: column; }
