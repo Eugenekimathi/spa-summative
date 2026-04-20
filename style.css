@@ -1,0 +1,331 @@
+/* =============================================
+   SPA-SUMMATIVE — style.css
+   Based on your original CSS, extended to cover
+   all the new elements added to HTML and JS
+   ============================================= */
+
+/* ── General page styling ────────────────────── */
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f6f9;
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  max-width: 700px;
+  margin: 3rem auto;
+  padding: 2rem;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.page-title {
+  text-align: center;
+  color: #333;
+  margin-bottom: 1.5rem;
+}
+
+/* ── Search bar styling ──────────────────────── */
+.search-bar {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.search-bar input {
+  flex: 1;
+  padding: 0.6rem;
+  border: 1px solid #ccc;
+  border-radius: 4px 0 0 4px;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.search-bar input:focus {
+  border-color: #0077cc;
+}
+
+.search-bar button {
+  padding: 0.6rem 1rem;
+  border: none;
+  background: #0077cc;
+  color: #fff;
+  font-size: 1rem;
+  border-radius: 0 4px 4px 0;
+  cursor: pointer;
+  transition: background 0.18s;
+}
+
+.search-bar button:hover  { background: #005fa3; }
+.search-bar button:active { opacity: 0.85; }
+
+/* Loading state on search button */
+.search-bar button.loading {
+  opacity: 0.65;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ── FIX: error hidden by default in CSS ─────────
+   Your original JS used style.display = "block/none"
+   directly. Using a CSS class is cleaner and keeps
+   JS focused only on logic, not styling.
+   ──────────────────────────────────────────────── */
+.error-message {
+  color: #c0392b;
+  background: #fdf0ee;
+  border: 1px solid #f5c6c2;
+  border-radius: 4px;
+  text-align: center;
+  padding: 0.7rem 1rem;
+  margin-top: 1rem;
+  display: none; /* hidden by default */
+}
+
+/* JS adds this class to show the error */
+.error-message.visible {
+  display: block;
+}
+
+/* ── Utility: hides any element ─────────────────
+   JS adds/removes "hidden" class instead of
+   touching style.display directly
+   ──────────────────────────────────────────────── */
+.hidden {
+  display: none;
+}
+
+/* ── Results section ─────────────────────────── */
+.results-section {
+  margin-top: 2rem;
+}
+
+.results-section h2 {
+  color: #444;
+  margin-bottom: 1rem;
+}
+
+/* Word title + phonetic row */
+.word-header {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 1rem;
+}
+
+.word-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #222;
+}
+
+.word-phonetic {
+  font-size: 0.95rem;
+  color: #0077cc;
+  font-style: italic;
+}
+
+/* Definition box */
+.definition {
+  padding: 1rem;
+  background: #f9fafc;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+  line-height: 1.6;
+}
+
+/* Each definition list item */
+.definition-item {
+  padding: 6px 0 6px 12px;
+  border-left: 3px solid #ddd;
+  margin-bottom: 8px;
+  font-size: 0.92rem;
+  transition: border-color 0.15s;
+}
+
+.definition-item:hover { border-left-color: #0077cc; }
+
+.part-of-speech {
+  font-weight: 700;
+  color: #555;
+  font-style: italic;
+  font-size: 0.9rem;
+  margin: 10px 0 6px;
+}
+
+.example-text {
+  display: block;
+  font-style: italic;
+  color: #888;
+  font-size: 0.83rem;
+  margin-top: 3px;
+}
+
+/* Audio box */
+.audio {
+  padding: 0.8rem 1rem;
+  background: #f9fafc;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.audio audio {
+  width: 100%;
+  margin-top: 4px;
+}
+
+/* ── Synonyms ─────────────────────────────────── */
+.synonyms-section {
+  margin-bottom: 1rem;
+}
+
+.synonyms-section h3 {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #888;
+  margin-bottom: 8px;
+}
+
+.synonyms-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+/* Clickable synonym pill */
+.synonym-pill {
+  background: #e8f4fb;
+  border: 1px solid #b3d9f0;
+  border-radius: 20px;
+  padding: 4px 13px;
+  font-size: 0.82rem;
+  color: #0077cc;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+}
+
+.synonym-pill:hover {
+  background: #0077cc;
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+/* ── Save button ──────────────────────────────── */
+.save-btn {
+  background: transparent;
+  border: 1.5px solid #ccc;
+  border-radius: 4px;
+  padding: 7px 18px;
+  font-size: 0.85rem;
+  color: #666;
+  cursor: pointer;
+  transition: all 0.18s;
+  margin-top: 4px;
+}
+
+.save-btn:hover {
+  border-color: #0077cc;
+  color: #0077cc;
+}
+
+/* JS adds this class when the word is already saved */
+.save-btn.saved {
+  background: #e8f4fb;
+  border-color: #0077cc;
+  color: #0077cc;
+}
+
+/* ── Saved words section ──────────────────────── */
+.saved-section {
+  margin-top: 2rem;
+  padding: 1.2rem;
+  background: #f9fafc;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.saved-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.saved-header h2 {
+  color: #444;
+  font-size: 1rem;
+  margin: 0;
+}
+
+.clear-btn {
+  background: transparent;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 4px 10px;
+  font-size: 0.78rem;
+  color: #888;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.clear-btn:hover {
+  color: #c0392b;
+  border-color: #c0392b;
+}
+
+.saved-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Saved word chip */
+.saved-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 20px;
+  padding: 5px 8px 5px 13px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+
+.saved-chip:hover { border-color: #0077cc; }
+
+.saved-chip span { color: #333; font-weight: 500; }
+
+.chip-remove {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #eee;
+  border: none;
+  font-size: 12px;
+  color: #888;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.chip-remove:hover {
+  background: #c0392b;
+  color: #fff;
+}
+
+/* ── Responsive ───────────────────────────────── */
+@media (max-width: 500px) {
+  .container    { margin: 1rem; padding: 1.2rem; }
+  .search-bar   { flex-direction: column; }
+  .search-bar input  { border-radius: 4px; margin-bottom: 6px; }
+  .search-bar button { border-radius: 4px; }
+}
